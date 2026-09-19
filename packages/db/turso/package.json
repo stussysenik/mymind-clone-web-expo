@@ -1,0 +1,30 @@
+{
+  "name": "@mymind/db/turso",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Turso/libsql runtime home: typed Drizzle handle, embedded-replica config, migration runner.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate",
+    "db:push": "drizzle-kit push"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.18.0",
+    "@mymind/core": "workspace:*",
+    "drizzle-orm": "^0.45.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "drizzle-kit": "^0.31.10",
+    "typescript": "~6.0.3"
+  }
+}

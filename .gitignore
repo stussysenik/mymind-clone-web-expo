@@ -6,8 +6,12 @@ node_modules/
 # Expo
 .expo/
 dist/
+dist-*/
 web-build/
 expo-env.d.ts
+
+# Turborepo
+.turbo/
 
 # Native
 .kotlin/
@@ -32,6 +36,11 @@ yarn-error.*
 
 # local env files
 .env*.local
+.env
+
+# local dev database
+local.db
+local.db-*
 
 # typescript
 *.tsbuildinfo
