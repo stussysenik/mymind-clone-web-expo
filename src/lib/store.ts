@@ -15,7 +15,7 @@ export function createStore<T extends object>(initial: T) {
     const next = updater(state);
     if (next === state) return;
     state = next;
-    listeners.forEach((l) => l());
+    for (const l of listeners) l();
   }
 
   function subscribe(listener: () => void): () => void {

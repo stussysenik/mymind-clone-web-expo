@@ -1,6 +1,6 @@
-import { setup, fromPromise, assign } from "xstate";
-import type { SaveInput } from "./types";
+import { assign, fromPromise, setup } from "xstate";
 import { api } from "../client/api";
+import type { SaveInput } from "./types";
 
 // ── Save flow state machine ───────────────────────────────────────
 // Models the "throw anything at it" capture UX:
@@ -12,10 +12,7 @@ export const saveFlow = setup({
       itemId: string | null;
       error: string | null;
     };
-    events:
-      | { type: "CAPTURE"; input: SaveInput }
-      | { type: "RETRY" }
-      | { type: "RESET" };
+    events: { type: "CAPTURE"; input: SaveInput } | { type: "RETRY" } | { type: "RESET" };
   },
   actors: {
     enrich: fromPromise(async ({ input }: { input: { input: SaveInput } }) => {
@@ -47,7 +44,7 @@ export const saveFlow = setup({
         onError: {
           target: "error",
           actions: assign({
-            error: ({ event }) => String((event as any).error ?? "failed"),
+            error: ({ event }) => String((event as { error?: unknown }).error ?? "failed"),
           }),
         },
       },

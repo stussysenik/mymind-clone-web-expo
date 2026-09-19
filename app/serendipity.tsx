@@ -1,28 +1,37 @@
-import { View, Text, ScrollView, StyleSheet } from "react-native";
-import { useEffect, useState } from "react";
-import { Card } from "../src/components/Card";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ScrollView, StyleSheet, View } from "react-native";
 import { useStore } from "../src/client/store";
+import { Card } from "../src/components/Card";
 import type { Item } from "../src/db/schema";
-import { colors, spacing, typography } from "../src/design/tokens";
 import { Button, EmptyState, Screen, ScreenHeader } from "../src/design/components";
+import { spacing } from "../src/design/tokens";
 
 export default function Serendipity() {
   const { items } = useStore();
   const [current, setCurrent] = useState<Item | null>(null);
+  const itemsRef = useRef(items);
+  itemsRef.current = items;
 
-  const draw = () => {
-    if (items.length === 0) return;
-    const pick = items[Math.floor(Math.random() * items.length)];
+  const draw = useCallback(() => {
+    const pool = itemsRef.current;
+    if (pool.length === 0) return;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
     setCurrent(pick);
-  };
+  }, []);
 
-  useEffect(draw, [items.length]);
+  useEffect(() => {
+    if (!current) draw();
+  }, [current, draw]);
 
   return (
     <Screen>
       <ScreenHeader title="serendipity" subtitle="resurface something forgotten. keep or forget." />
       <ScrollView contentContainerStyle={styles.feed}>
-        {current ? <Card item={current} /> : <EmptyState icon="🎲" title="nothing yet." subtitle="save something first." />}
+        {current ? (
+          <Card item={current} />
+        ) : (
+          <EmptyState icon="🎲" title="nothing yet." subtitle="save something first." />
+        )}
       </ScrollView>
       <View style={styles.actions}>
         <Button title="skip" variant="secondary" onPress={draw} />
