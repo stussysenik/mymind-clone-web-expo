@@ -1,4 +1,4 @@
-import { Text, StyleSheet } from "react-native";
+import { StyleSheet, Text } from "react-native";
 import type { ItemType } from "../db/schema";
 import { colors, typography } from "../design/tokens";
 

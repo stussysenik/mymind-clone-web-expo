@@ -1,8 +1,8 @@
-import { View, Text, ScrollView, StyleSheet } from "react-native";
-import { Card } from "../src/components/Card";
+import { ScrollView, StyleSheet } from "react-native";
 import { useStore } from "../src/client/store";
-import { colors, spacing, typography } from "../src/design/tokens";
+import { Card } from "../src/components/Card";
 import { EmptyState, Screen, ScreenHeader } from "../src/design/components";
+import { spacing } from "../src/design/tokens";
 
 export default function TopOfMind() {
   const { items } = useStore();

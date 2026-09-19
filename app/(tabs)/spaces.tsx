@@ -1,8 +1,8 @@
-import { View, Text, TextInput, Pressable, ScrollView, StyleSheet } from "react-native";
 import { useState } from "react";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { actions, useStore } from "../../src/client/store";
-import { colors, spacing, radii, typography } from "../../src/design/tokens";
-import { EmptyState, ScreenHeader, Input, Button } from "../../src/design/components";
+import { EmptyState, Input, ScreenHeader } from "../../src/design/components";
+import { colors, radii, spacing, typography } from "../../src/design/tokens";
 
 const SPACE_ICONS = ["✨", "📚", "🎯", "💡", "🎨", "🔬", "🌍", "💼", "🏠", "🎵"];
 
@@ -58,7 +58,11 @@ export default function Spaces() {
           />
         ) : (
           spaces.map((s) => (
-            <Pressable key={s.id} style={styles.spaceCard} onPress={() => actions.selectSpace(s.id)}>
+            <Pressable
+              key={s.id}
+              style={styles.spaceCard}
+              onPress={() => actions.selectSpace(s.id)}
+            >
               <Text style={styles.spaceIcon}>{s.icon}</Text>
               <Text style={styles.spaceName}>{s.name}</Text>
               <Text style={styles.spaceCount}>{count(s.id)} items</Text>
@@ -72,7 +76,12 @@ export default function Spaces() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.bg.base },
-  createRow: { flexDirection: "row", gap: spacing.md, paddingHorizontal: spacing.xl, marginBottom: spacing.lg },
+  createRow: {
+    flexDirection: "row",
+    gap: spacing.md,
+    paddingHorizontal: spacing.xl,
+    marginBottom: spacing.lg,
+  },
   createInput: { flex: 1 },
   addBtn: {
     width: 48,
@@ -96,7 +105,13 @@ const styles = StyleSheet.create({
   },
   iconChipActive: { borderColor: colors.accent.DEFAULT, backgroundColor: colors.accent.muted },
   iconChipText: { fontSize: 20 },
-  grid: { flexDirection: "row", flexWrap: "wrap", gap: spacing.md, paddingHorizontal: spacing.xl, paddingBottom: 40 },
+  grid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: spacing.md,
+    paddingHorizontal: spacing.xl,
+    paddingBottom: 40,
+  },
   spaceCard: {
     width: "47%",
     padding: spacing.xl,
@@ -106,6 +121,10 @@ const styles = StyleSheet.create({
     borderColor: colors.border.default,
   },
   spaceIcon: { fontSize: 24, marginBottom: spacing.md },
-  spaceName: { color: colors.text.primary, fontWeight: typography.semibold, fontSize: typography.md },
+  spaceName: {
+    color: colors.text.primary,
+    fontWeight: typography.semibold,
+    fontSize: typography.md,
+  },
   spaceCount: { color: colors.text.secondary, fontSize: typography.sm, marginTop: spacing.xs },
 });

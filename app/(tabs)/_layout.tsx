@@ -1,6 +1,6 @@
 import { Tabs } from "expo-router";
-import { Text, View, StyleSheet } from "react-native";
-import { colors, spacing, typography } from "../../src/design/tokens";
+import { StyleSheet, Text, View } from "react-native";
+import { colors, typography } from "../../src/design/tokens";
 
 const TAB_ICONS: Record<string, string> = {
   index: "◧",
@@ -10,11 +10,7 @@ const TAB_ICONS: Record<string, string> = {
 };
 
 function TabIcon({ name, focused }: { name: string; focused: boolean }) {
-  return (
-    <Text style={[styles.icon, focused && styles.iconFocused]}>
-      {TAB_ICONS[name] ?? "○"}
-    </Text>
-  );
+  return <Text style={[styles.icon, focused && styles.iconFocused]}>{TAB_ICONS[name] ?? "○"}</Text>;
 }
 
 export default function TabLayout() {

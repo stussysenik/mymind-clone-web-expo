@@ -25,10 +25,7 @@
       "indexes": {
         "item_spaces_pk": {
           "name": "item_spaces_pk",
-          "columns": [
-            "item_id",
-            "space_id"
-          ],
+          "columns": ["item_id", "space_id"],
           "isUnique": false
         }
       },
@@ -37,12 +34,8 @@
           "name": "item_spaces_item_id_items_id_fk",
           "tableFrom": "item_spaces",
           "tableTo": "items",
-          "columnsFrom": [
-            "item_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["item_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -50,12 +43,8 @@
           "name": "item_spaces_space_id_spaces_id_fk",
           "tableFrom": "item_spaces",
           "tableTo": "spaces",
-          "columnsFrom": [
-            "space_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["space_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -206,16 +195,12 @@
       "indexes": {
         "items_created_idx": {
           "name": "items_created_idx",
-          "columns": [
-            "created_at"
-          ],
+          "columns": ["created_at"],
           "isUnique": false
         },
         "items_type_idx": {
           "name": "items_type_idx",
-          "columns": [
-            "type"
-          ],
+          "columns": ["type"],
           "isUnique": false
         }
       },
@@ -267,10 +252,7 @@
       "indexes": {
         "links_pair_idx": {
           "name": "links_pair_idx",
-          "columns": [
-            "source_id",
-            "target_id"
-          ],
+          "columns": ["source_id", "target_id"],
           "isUnique": false
         }
       },
@@ -279,12 +261,8 @@
           "name": "links_source_id_items_id_fk",
           "tableFrom": "links",
           "tableTo": "items",
-          "columnsFrom": [
-            "source_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["source_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -292,12 +270,8 @@
           "name": "links_target_id_items_id_fk",
           "tableFrom": "links",
           "tableTo": "items",
-          "columnsFrom": [
-            "target_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["target_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }

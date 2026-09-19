@@ -1,5 +1,5 @@
-import { Text, StyleSheet } from "react-native";
-import { colors, spacing, radii, typography } from "../design/tokens";
+import { StyleSheet, Text } from "react-native";
+import { colors, radii, spacing, typography } from "../design/tokens";
 
 export function TagPill({ tag }: { tag: string }) {
   return <Text style={styles.pill}>#{tag}</Text>;

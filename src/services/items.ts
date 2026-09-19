@@ -1,11 +1,11 @@
+import { and, desc, eq, like, or } from "drizzle-orm";
 import { Effect, Layer } from "effect";
-import { eq, and, or, like, desc, sql } from "drizzle-orm";
 import { db } from "../db/client";
-import { items, spaces, links, itemSpaces } from "../db/schema";
-import type { Item, Space, NewItem } from "../db/schema";
-import type { SaveInput, SearchQuery, EnrichmentResult } from "../domain/types";
+import { itemSpaces, items, links, spaces } from "../db/schema";
+import type { Item, NewItem, Space } from "../db/schema";
+import type { EnrichmentResult, SaveInput, SearchQuery } from "../domain/types";
+import { EnrichServiceLive, EnrichServiceTag } from "./enrich";
 import { newId } from "./ids";
-import { EnrichServiceTag, EnrichServiceLive } from "./enrich";
 
 // ═══════════════════════════════════════════════════════════════════
 // Items Service — all persistence + AI enrichment orchestration.
@@ -22,16 +22,17 @@ export interface ItemsService {
   readonly toggleFavorite: (id: string) => Effect.Effect<Item, never>;
   readonly toggleRead: (id: string) => Effect.Effect<Item, never>;
   readonly toggleTopOfMind: (id: string) => Effect.Effect<Item, never>;
-  readonly addLink: (sourceId: string, targetId: string, note?: string) => Effect.Effect<void, never>;
+  readonly addLink: (
+    sourceId: string,
+    targetId: string,
+    note?: string,
+  ) => Effect.Effect<void, never>;
   readonly getLinks: (id: string) => Effect.Effect<Item[], never>;
   readonly listSpaces: () => Effect.Effect<Space[], never>;
   readonly createSpace: (name: string, icon?: string) => Effect.Effect<Space, never>;
 }
 
-export const ItemsServiceTag = Effect.Tag("ItemsService")<
-  ItemsService,
-  ItemsService
->();
+export const ItemsServiceTag = Effect.Tag("ItemsService")<ItemsService, ItemsService>();
 
 function toItem(row: typeof items.$inferSelect): Item {
   return row as Item;
@@ -81,7 +82,7 @@ export const ItemsServiceLive = Layer.effect(
           type: "article",
           title:
             input.kind === "text"
-              ? input.title ?? input.text.slice(0, 40)
+              ? (input.title ?? input.text.slice(0, 40))
               : input.kind === "url"
                 ? input.url
                 : "Image",
@@ -108,7 +109,9 @@ export const ItemsServiceLive = Layer.effect(
         yield* writeEnrichment(id, result, input);
 
         const inserted = yield* q(
-          db.select().from(items).where(eq(items.id, id)).limit(1).all() as unknown as Promise<typeof items.$inferSelect[]>,
+          db.select().from(items).where(eq(items.id, id)).limit(1).all() as unknown as Promise<
+            (typeof items.$inferSelect)[]
+          >,
         );
         return toItem(inserted[0]);
       });
@@ -154,7 +157,7 @@ export const ItemsServiceLive = Layer.effect(
             .from(items)
             .where(buildWhere(query))
             .orderBy(desc(items.createdAt))
-            .all() as unknown as Promise<typeof items.$inferSelect[]>,
+            .all() as unknown as Promise<(typeof items.$inferSelect)[]>,
         );
         return rows.map(toItem);
       });
@@ -163,7 +166,7 @@ export const ItemsServiceLive = Layer.effect(
       Effect.gen(function* () {
         const rows = yield* q(
           db.select().from(items).where(eq(items.id, id)).limit(1).all() as unknown as Promise<
-            typeof items.$inferSelect[]
+            (typeof items.$inferSelect)[]
           >,
         );
         return rows[0] ? toItem(rows[0]) : undefined;
@@ -178,9 +181,11 @@ export const ItemsServiceLive = Layer.effect(
         if (!cur) throw new Error("item not found");
         const next = !cur[field];
         yield* q(
-          db.update(items)
+          db
+            .update(items)
             .set({ [field]: next, updatedAt: new Date() } as Partial<typeof items.$inferInsert>)
-            .where(eq(items.id, id)).run() as unknown as Promise<void>,
+            .where(eq(items.id, id))
+            .run() as unknown as Promise<void>,
         );
         const updated = yield* get(id);
         return updated!;
@@ -188,7 +193,8 @@ export const ItemsServiceLive = Layer.effect(
 
     const addLink = (sourceId: string, targetId: string, note?: string) =>
       q(
-        db.insert(links)
+        db
+          .insert(links)
           .values({ id: newId(), sourceId, targetId, note: note ?? null })
           .run() as unknown as Promise<void>,
       );
@@ -196,7 +202,8 @@ export const ItemsServiceLive = Layer.effect(
     const getLinks = (id: string) =>
       Effect.gen(function* () {
         const rows = yield* q(
-          db.select()
+          db
+            .select()
             .from(links)
             .innerJoin(items, or(eq(links.targetId, items.id), eq(links.sourceId, items.id)))
             .where(or(eq(links.sourceId, id), eq(links.targetId, id)))
@@ -210,9 +217,7 @@ export const ItemsServiceLive = Layer.effect(
 
     const createSpace = (name: string, icon = "✨") =>
       Effect.gen(function* () {
-        const all = yield* q(
-          db.select().from(spaces).all() as unknown as Promise<Space[]>,
-        );
+        const all = yield* q(db.select().from(spaces).all() as unknown as Promise<Space[]>);
         const space = {
           id: newId(),
           name,

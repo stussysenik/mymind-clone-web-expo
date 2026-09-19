@@ -1,10 +1,10 @@
-import { View, Text, Pressable, StyleSheet } from "react-native";
 import { Image } from "expo-image";
 import { Link } from "expo-router";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import type { Item } from "../db/schema";
+import { colors, radii, shadows, spacing, typography } from "../design/tokens";
 import { TagPill } from "./TagPill";
 import { TypeIcon } from "./TypeIcon";
-import { colors, spacing, radii, typography, shadows } from "../design/tokens";
 
 export function Card({ item }: { item: Item }) {
   const tags: string[] = JSON.parse(item.tags ?? "[]");
@@ -73,10 +73,20 @@ const styles = StyleSheet.create({
   },
   body: { padding: spacing.lg },
   header: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
-  title: { flex: 1, color: colors.text.primary, fontSize: typography.md, fontWeight: typography.semibold },
+  title: {
+    flex: 1,
+    color: colors.text.primary,
+    fontSize: typography.md,
+    fontWeight: typography.semibold,
+  },
   star: { color: colors.warning, fontSize: typography.md },
   excerpt: { color: colors.text.secondary, fontSize: typography.sm, marginTop: spacing.sm },
-  summary: { color: "#B8BCC4", fontSize: typography.sm, marginTop: spacing.sm, lineHeight: typography.sm * typography.normal },
+  summary: {
+    color: "#B8BCC4",
+    fontSize: typography.sm,
+    marginTop: spacing.sm,
+    lineHeight: typography.sm * typography.normal,
+  },
   footer: {
     flexDirection: "row",
     alignItems: "center",

@@ -14,14 +14,17 @@ export interface EnrichService {
   readonly enrich: (input: SaveInput) => Effect.Effect<EnrichmentResult>;
 }
 
-export const EnrichServiceTag = Effect.Tag("EnrichService")<
-  EnrichService,
-  EnrichService
->();
+export const EnrichServiceTag = Effect.Tag("EnrichService")<EnrichService, EnrichService>();
 
 const PALETTE = [
-  "#6C8CFF", "#F2A07A", "#5BCB8C", "#EFCB6B",
-  "#E55B5B", "#B07AFF", "#4FD0D0", "#E87BA8",
+  "#6C8CFF",
+  "#F2A07A",
+  "#5BCB8C",
+  "#EFCB6B",
+  "#E55B5B",
+  "#B07AFF",
+  "#4FD0D0",
+  "#E87BA8",
 ];
 
 function detectType(input: SaveInput): ItemType {

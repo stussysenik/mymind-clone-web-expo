@@ -1,9 +1,9 @@
-import { View, Text, Pressable, ScrollView, StyleSheet, RefreshControl } from "react-native";
 import { Link, router } from "expo-router";
-import { Card } from "../../src/components/Card";
+import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
 import { actions, useStore } from "../../src/client/store";
-import { colors, spacing, radii, typography } from "../../src/design/tokens";
-import { EmptyState, Button } from "../../src/design/components";
+import { Card } from "../../src/components/Card";
+import { Button, EmptyState } from "../../src/design/components";
+import { colors, radii, spacing, typography } from "../../src/design/tokens";
 
 export default function Home() {
   const { items, loading, spaces } = useStore();
@@ -90,7 +90,11 @@ function TopOfMindStrip({ items }: { items: ReturnType<typeof useStore>["items"]
   );
 }
 
-function SpacePill({ label, active, onPress }: { label: string; active: boolean; onPress: () => void }) {
+function SpacePill({
+  label,
+  active,
+  onPress,
+}: { label: string; active: boolean; onPress: () => void }) {
   return (
     <Pressable onPress={onPress} style={[styles.pill, active && styles.pillActive]}>
       <Text style={[styles.pillText, active && styles.pillTextActive]}>{label}</Text>
@@ -128,7 +132,12 @@ const styles = StyleSheet.create({
   fabPrimary: { backgroundColor: colors.accent.DEFAULT, borderColor: colors.accent.DEFAULT },
   fabText: { color: colors.text.primary, fontSize: 24, lineHeight: 26 },
   tomStrip: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm },
-  tomLabel: { color: colors.text.tertiary, fontSize: typography.xs, letterSpacing: 1.5, marginBottom: spacing.sm },
+  tomLabel: {
+    color: colors.text.tertiary,
+    fontSize: typography.xs,
+    letterSpacing: 1.5,
+    marginBottom: spacing.sm,
+  },
   tomChip: {
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,

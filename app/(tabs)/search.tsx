@@ -1,12 +1,21 @@
-import { View, Text, TextInput, ScrollView, Pressable, StyleSheet } from "react-native";
 import { useState } from "react";
-import { Card } from "../../src/components/Card";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { actions, useStore } from "../../src/client/store";
+import { Card } from "../../src/components/Card";
 import type { ItemType } from "../../src/db/schema";
-import { colors, spacing, radii, typography } from "../../src/design/tokens";
-import { EmptyState, ScreenHeader, Input } from "../../src/design/components";
+import { EmptyState, Input, ScreenHeader } from "../../src/design/components";
+import { colors, radii, spacing, typography } from "../../src/design/tokens";
 
-const TYPES: ItemType[] = ["article", "product", "book", "recipe", "image", "video", "note", "podcast"];
+const TYPES: ItemType[] = [
+  "article",
+  "product",
+  "book",
+  "recipe",
+  "image",
+  "video",
+  "note",
+  "podcast",
+];
 
 export default function Search() {
   const [q, setQ] = useState("");
@@ -32,11 +41,7 @@ export default function Search() {
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.typeRow}>
         {TYPES.map((t) => (
-          <Pressable
-            key={t}
-            onPress={() => actions.setQuery({ type: t })}
-            style={styles.typeChip}
-          >
+          <Pressable key={t} onPress={() => actions.setQuery({ type: t })} style={styles.typeChip}>
             <Text style={styles.typeChipText}>{t}</Text>
           </Pressable>
         ))}
@@ -66,6 +71,10 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border.default,
   },
-  typeChipText: { color: colors.text.secondary, fontSize: typography.sm, textTransform: "capitalize" },
+  typeChipText: {
+    color: colors.text.secondary,
+    fontSize: typography.sm,
+    textTransform: "capitalize",
+  },
   results: { paddingHorizontal: spacing.xl, paddingBottom: 40 },
 });

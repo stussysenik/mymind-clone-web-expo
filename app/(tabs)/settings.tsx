@@ -1,7 +1,7 @@
-import { View, Text, ScrollView, Pressable, StyleSheet } from "react-native";
 import { router } from "expo-router";
-import { colors, spacing, radii, typography } from "../../src/design/tokens";
-import { ScreenHeader, Divider } from "../../src/design/components";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScreenHeader } from "../../src/design/components";
+import { colors, radii, spacing, typography } from "../../src/design/tokens";
 
 export default function Settings() {
   return (
@@ -16,9 +16,21 @@ export default function Settings() {
         </Section>
 
         <Section title="organize">
-          <Row label="spaces" sub="auto-sorting collections" onPress={() => router.push("/spaces")} />
-          <Row label="top of mind" sub="pinned priorities" onPress={() => router.push("/top-of-mind")} />
-          <Row label="serendipity" sub="resurface forgotten things" onPress={() => router.push("/serendipity")} />
+          <Row
+            label="spaces"
+            sub="auto-sorting collections"
+            onPress={() => router.push("/spaces")}
+          />
+          <Row
+            label="top of mind"
+            sub="pinned priorities"
+            onPress={() => router.push("/top-of-mind")}
+          />
+          <Row
+            label="serendipity"
+            sub="resurface forgotten things"
+            onPress={() => router.push("/serendipity")}
+          />
         </Section>
 
         <Section title="about">
